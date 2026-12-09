@@ -1,0 +1,38 @@
+workflows:
+  velocut-unsigned-ipa:
+    name: Build VeloCut Unsigned IPA
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Install XcodeGen
+        script: |
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
+      - name: Generate Xcode project
+        script: |
+          xcodegen generate
+      - name: Build unsigned Release .app
+        script: |
+          xcodebuild \
+            -project VeloCut.xcodeproj \
+            -scheme VeloCut \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            build
+      - name: Package VeloCut.ipa
+        script: |
+          mkdir -p dist/Payload
+          APP_PATH=$(find build/Build/Products/Release-iphoneos -name "VeloCut.app" -maxdepth 2 | head -n 1)
+          cp -R "$APP_PATH" dist/Payload/
+          cd dist
+          zip -r -9 ../VeloCut.ipa Payload
+          ls -lh ../VeloCut.ipa
+    artifacts:
+      - VeloCut.ipa
