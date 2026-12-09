@@ -1,0 +1,69 @@
+name: VeloCut
+options:
+  bundleIdPrefix: com.velocut
+  deploymentTarget:
+    iOS: "16.2"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    IPHONEOS_DEPLOYMENT_TARGET: "16.2"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_BITCODE: "NO"
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGNING_REQUIRED: "NO"
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  VeloCut:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.2"
+    sources:
+      - path: VeloCut/Sources
+      - path: VeloCut/Shared
+      - path: VeloCut/Resources
+    dependencies:
+      - target: VeloCutLiveActivity
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.velocut.editor
+        PRODUCT_NAME: VeloCut
+        INFOPLIST_KEY_CFBundleDisplayName: VeloCut
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "VeloCut needs access to your Photos to import video clips for editing."
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "VeloCut needs permission to save your exported videos to Photos."
+        INFOPLIST_KEY_NSSupportsLiveActivities: YES
+        INFOPLIST_KEY_NSSupportsLiveActivitiesFrequentUpdates: YES
+        INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: YES
+        INFOPLIST_KEY_UIFileSharingEnabled: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: YES
+
+  VeloCutLiveActivity:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "16.2"
+    sources:
+      - path: VeloCutLiveActivity
+        excludes:
+          - Info.plist
+      - path: VeloCut/Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.velocut.editor.liveactivity
+        PRODUCT_NAME: VeloCutLiveActivity
+        INFOPLIST_FILE: VeloCutLiveActivity/Info.plist
+        SKIP_INSTALL: YES
+        GENERATE_INFOPLIST_FILE: NO
